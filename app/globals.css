@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-paper: #F7F7F5;
+  --bg-subtle: #F1F1EE;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E5E5E0;
+  --text-primary: #141413;
+  --text-secondary: #666662;
+  --cta-dark: #262522;
+  --footer-mist: #E2E3F1;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #E2E3F1;
+  color: #141413;
+}
+
+/* Subtle editorial dot & grid backdrops */
+.bg-editorial-dots {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-isometric-hairline {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-diagonal-hairline {
+  background-image: repeating-linear-gradient(
+    -30deg,
+    rgba(20, 20, 19, 0.032) 0px,
+    rgba(20, 20, 19, 0.032) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+/* Animated editorial link underline */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Meadow footer haze responsive stop */
+.meadow-haze-overlay {
+  background: linear-gradient(
+    to bottom,
+    #F7F7F5 0%,
+    rgba(247, 247, 245, 0.96) 26%,
+    rgba(247, 247, 245, 0.72) 44%,
+    rgba(247, 247, 245, 0) 70%
+  );
+}
+
+@media (max-width: 767px) {
+  .meadow-haze-overlay {
+    background: linear-gradient(
+      to bottom,
+      #F7F7F5 0%,
+      rgba(247, 247, 245, 0.98) 64%,
+      rgba(247, 247, 245, 0.88) 78%,
+      rgba(247, 247, 245, 0) 90%
+    );
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
