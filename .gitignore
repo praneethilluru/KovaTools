@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+dist
+dist-win
+dist-ssr
+coverage
+*.local
+tsconfig.tsbuildinfo
+.DS_Store
+.env
